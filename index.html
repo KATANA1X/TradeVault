@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f131a" />
+    <title>TradeVault — Accueil</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="modulepreload" href="./js/app.js" />
+    <link rel="modulepreload" href="./js/homeAnimations.js" />
+</head>
+
+<body class="home-page">
+    <!-- Navigation entre les trois pages indépendantes de TradeVault. -->
+    <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="TradeVault, accueil">TradeVault</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a class="nav-link" href="./index.html" aria-current="page">Accueil</a>
+            <a class="nav-link" href="./watchlist.html">Watchlist</a>
+            <a class="nav-link" href="./journal.html">Journal</a>
+        </nav>
+    </header>
+
+    <!-- Accueil immersif : visualisations synthétiques et accès directs aux espaces de travail. -->
+    <main class="home-main">
+        <section class="home-copy" aria-labelledby="homeTitle">
+            <h1 id="homeTitle">TradeVault</h1>
+            <p class="home-description">Un espace pour préparer ta watchlist et consigner tes trades, sans exécuter d'ordre.</p>
+            <nav class="home-actions" aria-label="Accéder à un espace">
+                <a class="btn btn-primary" href="./watchlist.html">Ouvrir la Watchlist</a>
+                <a class="btn btn-secondary" href="./journal.html">Ouvrir le Journal</a>
+            </nav>
+        </section>
+
+        <!-- Tableau animé de prix, de ticks et de niveaux synthétiques, sans actif réel. -->
+        <figure class="market-stage" aria-labelledby="marketTitle">
+            <div class="market-stage-heading">
+                <strong id="marketTitle">Flux de marché simulé</strong>
+                <span class="market-live-label"><span class="market-live-dot" aria-hidden="true"></span>Simulation animée</span>
+            </div>
+
+            <!-- Le graphique principal est accompagné de métriques visuelles et d'un flux latéral. -->
+            <div class="market-dashboard">
+                <div class="market-primary">
+                    <div class="market-canvas-wrap">
+                        <canvas id="marketCanvas" role="img" aria-label="Chandeliers, tendance, niveaux de liquidité et marqueur de prix simulés"></canvas>
+                        <div class="chart-corner chart-corner--left" aria-hidden="true">PRIX SIMULÉ</div>
+                        <div class="chart-corner chart-corner--right" aria-hidden="true">FLUX A · B · C</div>
+                    </div>
+
+                    <div class="market-indicators">
+                        <section class="market-widget market-indicator" aria-label="Volume illustratif">
+                            <div class="market-widget-heading">
+                                <span>Volume</span>
+                                <span class="market-widget-meta">Impulsions</span>
+                            </div>
+                            <div id="volumeBars" class="volume-bars" aria-hidden="true"></div>
+                        </section>
+                        <section class="market-widget market-indicator" aria-label="Momentum illustratif">
+                            <div class="market-widget-heading">
+                                <span>Momentum</span>
+                                <span class="market-widget-meta">Variation simulée</span>
+                            </div>
+                            <div id="momentumBars" class="momentum-bars" aria-hidden="true"></div>
+                        </section>
+                    </div>
+                </div>
+
+                <aside class="market-side-modules" aria-label="Flux et profondeur simulés">
+                    <section class="market-widget tick-widget" aria-labelledby="tickTitle">
+                        <div class="market-widget-heading">
+                            <h2 id="tickTitle">Flux de ticks</h2>
+                            <span class="market-live-label">ACTIF</span>
+                        </div>
+                        <div id="tickStream" class="tick-stream" aria-hidden="true"></div>
+                        <p id="tickReadout" class="market-widget-note">En attente du prochain mouvement simulé</p>
+                    </section>
+
+                    <section class="market-widget liquidity-widget" aria-labelledby="liquidityTitle">
+                        <div class="market-widget-heading">
+                            <h2 id="liquidityTitle">Niveaux de liquidité</h2>
+                            <span class="market-widget-meta">Profondeur</span>
+                        </div>
+                        <div id="liquidityLevels" class="liquidity-levels" aria-hidden="true"></div>
+                    </section>
+
+                    <section class="market-widget flow-widget" aria-labelledby="flowTitle">
+                        <div class="market-widget-heading">
+                            <h2 id="flowTitle">Ondes de flux</h2>
+                            <span class="market-widget-meta">Mouvement continu</span>
+                        </div>
+                        <svg class="market-flow-art" viewBox="0 0 420 82" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="market-flow-line market-flow-line--primary" d="M0 50 C46 8 73 76 122 42 S202 68 247 34 S333 68 420 22" />
+                            <path class="market-flow-line market-flow-line--secondary" d="M0 65 C55 31 79 74 144 48 S224 74 284 40 S366 66 420 47" />
+                        </svg>
+                    </section>
+                </aside>
+            </div>
+            <figcaption class="market-caption">Bougies, ticks et niveaux entièrement fictifs : aucune cotation ni aucun actif réel n'est affiché.</figcaption>
+        </figure>
+    </main>
+
+    <!-- Pied de page de la page d'accueil. -->
+    <footer class="site-footer">
+        <p>Créé par <strong>Samboly Yvan</strong> · 2026</p>
+    </footer>
+
+    <!-- Point d'entrée commun : initialise seulement l'animation présente sur l'accueil. -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

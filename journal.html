@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f131a" />
+    <title>TradeVault — Journal</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="modulepreload" href="./js/app.js" />
+    <link rel="modulepreload" href="./js/dataApp.js" />
+    <link rel="modulepreload" href="./js/journal.js" />
+</head>
+
+<body data-page="journal">
+    <!-- Navigation et actions de gestion partagées entre les pages de données. -->
+    <header class="site-header site-header--data">
+        <a class="brand" href="./index.html" aria-label="TradeVault, accueil">TradeVault</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a class="nav-link" href="./index.html">Accueil</a>
+            <a class="nav-link" href="./watchlist.html">Watchlist</a>
+            <a class="nav-link" href="./journal.html" aria-current="page">Journal</a>
+        </nav>
+        <div class="actions-bar" aria-label="Actions sur les données">
+            <button id="btnSeedDemo" type="button" class="btn btn-secondary">Charger des exemples</button>
+            <button id="btnExportJson" type="button" class="btn btn-secondary">Exporter</button>
+            <button id="btnClearStorage" type="button" class="btn btn-danger">Effacer les données</button>
+        </div>
+    </header>
+
+    <!-- Retours visibles des actions, du brouillon transmis et du stockage local. -->
+    <div id="appNotice" class="app-notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- Espace indépendant de saisie et de consultation des trades enregistrés. -->
+    <main class="page-main">
+        <div class="page-title-row">
+            <div>
+                <h1>Journal de trading</h1>
+                <p>Consigne tes résultats et observe tes habitudes à partir des trades enregistrés.</p>
+            </div>
+            <a class="text-link" href="./watchlist.html">Retour à la Watchlist →</a>
+        </div>
+
+        <!-- Indicateurs recalculés à partir des trades correspondant aux filtres actifs. -->
+        <section class="kpi-strip journal-kpis" id="kpiStrip" aria-label="Indicateurs des trades affichés"></section>
+
+        <!-- Formulaire de journal, prérempli lorsqu'un setup arrive de la Watchlist. -->
+        <section class="panel journal-entry-panel" aria-labelledby="journalFormTitle">
+            <h2 id="journalFormTitle">Enregistrer un trade</h2>
+            <p class="panel-intro">Si tu viens de la Watchlist, vérifie le brouillon prérempli puis complète son résultat avant de l’enregistrer.</p>
+            <form id="journalForm" class="stack-form">
+                <div class="row-2">
+                    <label>
+                        Nom du trade
+                        <input type="text" id="trName" placeholder="Donne un nom à ce trade" required />
+                    </label>
+                    <label>
+                        Actif
+                        <input type="text" id="trAsset" placeholder="Saisir un actif..." required />
+                    </label>
+                </div>
+
+                <div class="row-4">
+                    <label>
+                        Statut
+                        <select id="trStatus">
+                            <option value="En cours">En cours</option>
+                            <option value="Gagné (TP)">Gagné (TP)</option>
+                            <option value="Perdu (SL)">Perdu (SL)</option>
+                        </select>
+                    </label>
+                    <label>
+                        Sens
+                        <select id="trSide">
+                            <option value="Achat">Achat</option>
+                            <option value="Vente">Vente</option>
+                        </select>
+                    </label>
+                    <label>
+                        Risque (R)
+                        <input type="text" id="trRisk" value="0.5R" placeholder="Ex. : 0,5R" required />
+                    </label>
+                    <label>
+                        PNL ($)
+                        <input type="number" step="0.01" id="trPnl" value="0" required />
+                    </label>
+                </div>
+
+                <div class="row-3">
+                    <label>
+                        Émotion avant le trade
+                        <select id="trEmotionBefore">
+                            <option value="Calme / Focus">Calme / Focus</option>
+                            <option value="Neutre / Ennui">Neutre / Ennui</option>
+                            <option value="Pressé / Impatient">Pressé / Impatient</option>
+                            <option value="Frustré">Frustré</option>
+                            <option value="Angoissé face au gain">Angoissé face au gain</option>
+                            <option value="Culpabilité après retrait">Culpabilité après retrait</option>
+                        </select>
+                    </label>
+                    <label>
+                        Émotion pendant / après
+                        <select id="trEmotionAfter">
+                            <option value="Calme / Focus">Calme / Focus</option>
+                            <option value="Confiant">Confiant</option>
+                            <option value="Angoissé face au gain">Angoissé face au gain</option>
+                            <option value="Frustré">Frustré</option>
+                            <option value="Culpabilité après retrait">Culpabilité après retrait</option>
+                        </select>
+                    </label>
+                    <label>
+                        Respect du plan
+                        <select id="trPlanRespected">
+                            <option value="Oui">Oui</option>
+                            <option value="Non">Non</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Notes / Leçons
+                    <input type="text" id="trNotes" placeholder="Ajoute une observation ou une leçon..." />
+                </label>
+                <button type="submit" class="btn btn-primary">Enregistrer dans le Journal</button>
+            </form>
+        </section>
+
+        <!-- Historique avec la barre de recherche et les filtres immédiatement au-dessus. -->
+        <section class="panel" aria-labelledby="journalHistoryTitle">
+            <div class="section-heading">
+                <div>
+                    <h2 id="journalHistoryTitle">Historique des trades</h2>
+                    <p class="panel-intro">Les filtres s’appliquent en direct au tableau et aux indicateurs.</p>
+                </div>
+                <span id="journalResultsCount" class="result-count" aria-live="polite"></span>
+            </div>
+
+            <!-- Filtres combinables pour retrouver des trades par actif, émotion ou discipline. -->
+            <div class="filters-bar" aria-label="Filtres du Journal">
+                <label>
+                    Rechercher un actif
+                    <input type="search" id="journalAssetFilter" placeholder="Saisir un actif..." />
+                </label>
+                <label>
+                    Émotion avant ou après
+                    <select id="journalEmotionFilter">
+                        <option value="">Toutes les émotions</option>
+                        <option value="Calme / Focus">Calme / Focus</option>
+                        <option value="Neutre / Ennui">Neutre / Ennui</option>
+                        <option value="Pressé / Impatient">Pressé / Impatient</option>
+                        <option value="Frustré">Frustré</option>
+                        <option value="Angoissé face au gain">Angoissé face au gain</option>
+                        <option value="Culpabilité après retrait">Culpabilité après retrait</option>
+                        <option value="Confiant">Confiant</option>
+                    </select>
+                </label>
+                <label>
+                    Respect du plan
+                    <select id="journalPlanFilter">
+                        <option value="">Tous</option>
+                        <option value="Oui">Oui</option>
+                        <option value="Non">Non</option>
+                    </select>
+                </label>
+                <button type="button" id="btnResetJournalFilters" class="btn btn-secondary">Réinitialiser les filtres</button>
+            </div>
+
+            <!-- Données détaillées et action de suppression de chaque trade. -->
+            <div class="table-wrap">
+                <table id="journalTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Trade / Date</th>
+                            <th scope="col">Actif</th>
+                            <th scope="col">Sens / R</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">PNL ($)</th>
+                            <th scope="col">Émotions</th>
+                            <th scope="col">Plan</th>
+                            <th scope="col">Notes / Leçons</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Point d'entrée commun : initialise seulement les modules disponibles ici. -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

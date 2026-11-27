@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f131a" />
+    <title>TradeVault — Watchlist</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="modulepreload" href="./js/app.js" />
+    <link rel="modulepreload" href="./js/dataApp.js" />
+    <link rel="modulepreload" href="./js/watchlist.js" />
+</head>
+
+<body data-page="watchlist">
+    <!-- Navigation et actions de gestion partagées entre les pages de données. -->
+    <header class="site-header site-header--data">
+        <a class="brand" href="./index.html" aria-label="TradeVault, accueil">TradeVault</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a class="nav-link" href="./index.html">Accueil</a>
+            <a class="nav-link" href="./watchlist.html" aria-current="page">Watchlist</a>
+            <a class="nav-link" href="./journal.html">Journal</a>
+        </nav>
+        <div class="actions-bar" aria-label="Actions sur les données">
+            <button id="btnSeedDemo" type="button" class="btn btn-secondary">Charger des exemples</button>
+            <button id="btnExportJson" type="button" class="btn btn-secondary">Exporter</button>
+            <button id="btnClearStorage" type="button" class="btn btn-danger">Effacer les données</button>
+        </div>
+    </header>
+
+    <!-- Retours visibles des actions et des erreurs de stockage. -->
+    <div id="appNotice" class="app-notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- Espace de préparation pré-entrée, filtre émotionnel et watchlist persistante. -->
+    <main class="page-main">
+        <div class="page-title-row">
+            <div>
+                <h1>Watchlist</h1>
+                <p>Prépare tes conditions d’entrée et vérifie ton état avant de décider.</p>
+            </div>
+            <a class="text-link" href="./journal.html">Voir le Journal →</a>
+        </div>
+
+        <!-- Formulaire de configuration libre pour tout type d'actif. -->
+        <section class="panel" aria-labelledby="watchlistFormTitle">
+            <h2 id="watchlistFormTitle">Préparer un actif à surveiller</h2>
+            <p class="panel-intro">La watchlist sert à suivre une idée. Elle ne passe pas d’ordre et ne crée pas encore de trade dans le Journal.</p>
+
+            <form id="watchlistForm" class="stack-form">
+                <div class="row-2">
+                    <label>
+                        Actif
+                        <input type="text" id="wlAsset" placeholder="Saisir un actif..." required />
+                    </label>
+                    <label>
+                        Session / Contexte
+                        <select id="wlSession">
+                            <option value="Londres">Londres</option>
+                            <option value="New York">New York</option>
+                            <option value="Asie">Asie</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="row-3">
+                    <label>
+                        Statut
+                        <select id="wlStatus">
+                            <option value="En attente">En attente</option>
+                            <option value="Prêt / Setup valide">Prêt / Setup valide</option>
+                            <option value="Ignoré / Invalide">Ignoré / Invalide</option>
+                        </select>
+                    </label>
+                    <label>
+                        Biais
+                        <select id="wlBias">
+                            <option value="Haussier">Haussier</option>
+                            <option value="Baissier">Baissier</option>
+                            <option value="Neutre">Neutre</option>
+                        </select>
+                    </label>
+                    <label>
+                        Priorité
+                        <select id="wlPriority">
+                            <option value="Haute">Haute</option>
+                            <option value="Moyenne">Moyenne</option>
+                            <option value="Basse">Basse</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="row-2">
+                    <label>
+                        Niveau / Zone clé
+                        <input type="text" id="wlZone" placeholder="Niveau ou zone à surveiller" required />
+                    </label>
+                    <label>
+                        Risque prévu (R)
+                        <input type="text" id="wlRisk" value="0.5R" placeholder="Ex. : 0,5R" required />
+                    </label>
+                </div>
+
+                <label>
+                    Règle / Condition d’entrée
+                    <input type="text" id="wlRule" placeholder="Décris une condition objective..." required />
+                </label>
+
+                <!-- Filtre pré-entrée prenant en compte humeur et retrait récent. -->
+                <fieldset class="emotion-box">
+                    <legend>Point émotionnel pré-entrée</legend>
+                    <p class="field-help">Ce rappel aide à faire une pause; il ne décide pas à ta place.</p>
+                    <div class="row-2">
+                        <label>
+                            Comment te sens-tu ?
+                            <select id="preEmotion">
+                                <option value="Calme / Focus">Calme / Focus</option>
+                                <option value="Neutre / Ennui">Neutre / Ennui</option>
+                                <option value="Pressé / Impatient">Pressé / Impatient</option>
+                                <option value="Frustré">Frustré</option>
+                                <option value="Angoissé face au gain">Angoissé face au gain</option>
+                                <option value="Culpabilité après retrait">Culpabilité après retrait</option>
+                            </select>
+                        </label>
+                        <label>
+                            Retrait récent ?
+                            <select id="recentWithdrawal">
+                                <option value="Non">Non</option>
+                                <option value="Oui - sans culpabilité">Oui — sans culpabilité</option>
+                                <option value="Oui - avec culpabilité">Oui — avec culpabilité</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="gateVerdict" class="gate-banner gate-ok" role="status" aria-live="polite">
+                        État évalué : attends la validation de ta règle d’entrée.
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary">Ajouter à la Watchlist</button>
+            </form>
+        </section>
+
+        <!-- Liste des actifs suivis et actions de transfert ou de suppression. -->
+        <section class="panel" aria-labelledby="watchlistHistoryTitle">
+            <div class="section-heading">
+                <div>
+                    <h2 id="watchlistHistoryTitle">Actifs à surveiller</h2>
+                    <p class="panel-intro">« Envoyer au Journal » préremplit un brouillon sur l’autre page. Il faudra le vérifier et l’enregistrer.</p>
+                </div>
+                <span id="watchlistCount" class="result-count" aria-live="polite"></span>
+            </div>
+            <div class="table-wrap">
+                <table id="watchlistTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Actif</th>
+                            <th scope="col">Contexte</th>
+                            <th scope="col">Biais</th>
+                            <th scope="col">Zone / Règle</th>
+                            <th scope="col">Priorité</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Émotion</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Point d'entrée commun : initialise seulement les modules disponibles ici. -->
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1205 @@
+/* Variables de thème : palette sombre lisible et accents cohérents. */
+:root {
+    color-scheme: dark;
+    --bg-page: #0f131a;
+    --bg-panel: #171d28;
+    --bg-input: #10151e;
+    --bg-raised: #202a3a;
+    --border: #2a3446;
+    --text-main: #e8eef7;
+    --text-muted: #aab6c9;
+    --accent: #60a5fa;
+    --accent-strong: #2563eb;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --space-1: 0.35rem;
+    --space-2: 0.65rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --focus-ring: 0 0 0 3px rgb(96 165 250 / 32%);
+    --chart-grid: #2a3446;
+    --chart-up: #34d399;
+    --chart-down: #fb7185;
+    --chart-line: #93c5fd;
+    --chart-liquidity: #60a5fa;
+}
+
+/* Règles globales et réglages des surfaces natives du navigateur. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    background: var(--bg-page);
+    accent-color: var(--accent);
+    scrollbar-color: #53627a var(--bg-page);
+}
+
+::selection {
+    color: #fff;
+    background: #245caa;
+}
+
+body {
+    margin: 0;
+    color: var(--text-main);
+    background: var(--bg-page);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Commandes transverses présentes sur les pages de données. */
+.actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+/* Alerte globale discrète pour les succès et les erreurs récupérables. */
+.app-notice {
+    max-width: 100rem;
+    margin: 1rem auto 0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    background: var(--bg-panel);
+}
+
+.app-notice[hidden] {
+    display: none;
+}
+
+.app-notice.is-success {
+    border-color: rgb(52 211 153 / 55%);
+    background: rgb(16 185 129 / 12%);
+}
+
+.app-notice.is-error {
+    border-color: rgb(248 113 113 / 60%);
+    background: rgb(239 68 68 / 12%);
+}
+
+/* Textes d'aide courts pour clarifier le rôle des formulaires et tableaux. */
+.panel-intro,
+.field-help {
+    color: var(--text-muted);
+}
+
+.panel-intro {
+    max-width: 70ch;
+    margin: -0.45rem 0 1rem;
+    font-size: 0.87rem;
+}
+
+.field-help {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+}
+
+.panel {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-panel);
+}
+
+.panel h2 {
+    margin: 0 0 1.1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+}
+
+/* Espacement et grilles réutilisables des formulaires. */
+.stack-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.row-2,
+.row-3,
+.row-4 {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.row-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+label {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 2.55rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    background: var(--bg-input);
+}
+
+input::placeholder {
+    color: #aab6c9;
+    opacity: 1;
+}
+
+input:focus-visible,
+select:focus-visible {
+    border-color: var(--accent);
+}
+
+/* Cadre du filtre pré-entrée et alertes guidées par état émotionnel. */
+.emotion-box {
+    min-width: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgb(15 19 26 / 55%);
+}
+
+.emotion-box legend {
+    padding: 0 0.4rem;
+    color: var(--text-main);
+    font-size: 0.85rem;
+}
+
+.gate-banner {
+    margin-top: 0.8rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+}
+
+.gate-ok {
+    border-color: rgb(52 211 153 / 48%);
+    background: rgb(16 185 129 / 14%);
+}
+
+.gate-warn {
+    border-color: rgb(251 191 36 / 52%);
+    background: rgb(245 158 11 / 15%);
+}
+
+.gate-block {
+    border-color: rgb(248 113 113 / 55%);
+    background: rgb(239 68 68 / 15%);
+}
+
+/* Boutons partagés, actions discrètes de tableau et états interactifs. */
+.btn,
+.btn-mini {
+    display: inline-flex;
+    min-height: 2.4rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--accent-strong);
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary,
+.btn-mini {
+    border-color: var(--border);
+    color: var(--text-main);
+    background: var(--bg-raised);
+}
+
+.btn-secondary:hover,
+.btn-mini:hover {
+    border-color: #53627a;
+    background: #2b374b;
+}
+
+.btn-danger {
+    color: #fff;
+    background: #991b1b;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-mini {
+    min-height: 1.9rem;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.75rem;
+}
+
+/* Cartes KPI générées par le module de composants. */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-bottom: 1rem;
+}
+
+.kpi-card {
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+}
+
+.kpi-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.77rem;
+}
+
+.kpi-card strong {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Badges réutilisables pour les statuts, biais, priorités et émotions. */
+.badge {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    padding: 0.18rem 0.48rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-main);
+    background: var(--bg-raised);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.badge--positive {
+    border-color: rgb(52 211 153 / 42%);
+    color: #6ee7b7;
+    background: rgb(16 185 129 / 12%);
+}
+
+.badge--warning {
+    border-color: rgb(251 191 36 / 46%);
+    color: #fcd34d;
+    background: rgb(245 158 11 / 12%);
+}
+
+.badge--negative {
+    border-color: rgb(248 113 113 / 46%);
+    color: #fca5a5;
+    background: rgb(239 68 68 / 12%);
+}
+
+.badge--accent {
+    border-color: rgb(96 165 250 / 45%);
+    color: #93c5fd;
+    background: rgb(37 99 235 / 13%);
+}
+
+/* Tableaux : débordement horizontal maîtrisé et état vide explicite. */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+}
+
+th,
+td {
+    padding: 0.6rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.empty-state {
+    padding: 1.25rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.pos {
+    color: var(--ok);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.neg {
+    color: var(--danger);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Navigation unique et indication claire de la page active. */
+.site-header {
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 0.85rem clamp(1rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-panel);
+}
+
+.brand {
+    flex: 0 0 auto;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.nav-link {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.nav-link:hover {
+    color: var(--text-main);
+    background: var(--bg-raised);
+}
+
+.nav-link[aria-current="page"] {
+    border-color: var(--border);
+    color: #bfdbfe;
+    background: rgb(37 99 235 / 16%);
+}
+
+.site-header--data {
+    flex-wrap: wrap;
+}
+
+.site-header--data .actions-bar {
+    justify-content: flex-end;
+}
+
+/* Page d'accueil : le visuel de marché occupe le premier plan sans bloquer le défilement. */
+.home-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.home-main {
+    display: grid;
+    width: min(94rem, 100%);
+    flex: 1;
+    grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.28fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vh, 5.5rem) clamp(1rem, 5vw, 4rem);
+}
+
+.home-copy {
+    max-width: 34rem;
+}
+
+.home-copy h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+}
+
+.home-description {
+    max-width: 34ch;
+    margin: 1.1rem 0 1.6rem;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.home-actions .btn {
+    min-height: 2.85rem;
+}
+
+/* Cadre principal et grille des visualisations animées de marché. */
+.market-stage {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 2vw, 1.45rem);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #141b26;
+    box-shadow: 0 18px 42px rgb(0 0 0 / 24%);
+}
+
+.market-stage-heading,
+.market-widget-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.market-stage-heading {
+    margin-bottom: 0.85rem;
+}
+
+.market-widget-heading h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.market-live-label,
+.market-caption {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 450;
+}
+
+.market-live-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.market-live-dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    border: 1px solid var(--ok);
+    border-radius: 50%;
+    background: var(--ok);
+    animation: market-status-pulse 1.35s ease-in-out infinite;
+}
+
+.market-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(13rem, 0.82fr);
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.market-primary,
+.market-side-modules {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+}
+
+.market-primary {
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.market-side-modules {
+    grid-template-rows: auto auto minmax(5rem, 1fr);
+}
+
+/* Canvas de chandeliers, courbe de tendance, quadrillage et marqueur actif. */
+.market-canvas-wrap {
+    position: relative;
+    min-height: 18rem;
+    height: clamp(18rem, 31vw, 25rem);
+    overflow: hidden;
+    border: 1px solid rgb(42 52 70 / 65%);
+    border-radius: var(--radius-sm);
+    background:
+        radial-gradient(ellipse at 68% 42%, rgb(37 99 235 / 10%), transparent 58%),
+        #101721;
+}
+
+.market-canvas-wrap canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.chart-corner {
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    color: #c4d2e7;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+}
+
+.chart-corner--left {
+    left: 0.8rem;
+}
+
+.chart-corner--right {
+    right: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Modules complémentaires de volume et de momentum. */
+.market-indicators {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.market-widget {
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid rgb(42 52 70 / 82%);
+    border-radius: var(--radius-sm);
+    background: #111923;
+}
+
+.market-widget-meta {
+    color: var(--text-muted);
+    font-size: 0.64rem;
+    font-weight: 450;
+}
+
+.market-indicator {
+    padding: 0.65rem 0.75rem;
+}
+
+.volume-bars {
+    display: flex;
+    height: 2.3rem;
+    align-items: end;
+    gap: 2px;
+    overflow: hidden;
+    margin-top: 0.55rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.volume-bars span {
+    display: block;
+    min-width: 2px;
+    height: var(--bar-height);
+    flex: 1 1 0;
+    transform-origin: bottom;
+    background: var(--chart-up);
+    animation: volume-rise 1.15s ease-in-out var(--bar-delay) infinite alternate;
+}
+
+.volume-bars span:nth-child(4n),
+.volume-bars span:nth-child(7n) {
+    background: var(--chart-down);
+}
+
+.momentum-bars {
+    display: flex;
+    height: 2.3rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    overflow: hidden;
+    margin-top: 0.55rem;
+}
+
+.momentum-bars span {
+    display: block;
+    width: 100%;
+    height: var(--bar-height);
+    flex: 1 1 0;
+    border-radius: 2px;
+    background: var(--chart-line);
+    opacity: 0.78;
+    transform-origin: center;
+    animation: momentum-breathe 1.4s ease-in-out var(--bar-delay) infinite alternate;
+}
+
+.momentum-bars span:nth-child(3n) {
+    background: var(--chart-up);
+}
+
+/* Flux de ticks successifs et niveaux de profondeur qui réagissent au prix simulé. */
+.tick-widget,
+.liquidity-widget,
+.flow-widget {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tick-stream {
+    display: grid;
+    height: 3rem;
+    grid-template-columns: repeat(34, minmax(2px, 1fr));
+    align-items: end;
+    gap: 2px;
+    margin: 0.85rem 0 0.35rem;
+    overflow: hidden;
+}
+
+.tick-stream__bar {
+    display: block;
+    height: var(--tick-height, 40%);
+    border-radius: 2px 2px 0 0;
+    background: var(--chart-up);
+    opacity: 0.32;
+    transform-origin: bottom;
+    transition: opacity 180ms ease, filter 180ms ease, transform 180ms ease;
+}
+
+.tick-stream__bar.is-down {
+    background: var(--chart-down);
+}
+
+.tick-stream__bar.is-active {
+    opacity: 1;
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    animation: tick-signal 420ms ease-out;
+}
+
+.market-widget-note {
+    min-height: 1.2em;
+    margin: 0;
+    color: #c0ccdc;
+    font-size: 0.66rem;
+}
+
+.liquidity-levels {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.8rem;
+}
+
+.liquidity-level {
+    display: grid;
+    grid-template-columns: 4.7rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.liquidity-level__label {
+    color: #c0ccdc;
+    font-size: 0.66rem;
+}
+
+.liquidity-level__track {
+    height: 0.42rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #202a39;
+}
+
+.liquidity-level__fill {
+    display: block;
+    width: var(--level-width, 42%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--chart-liquidity);
+    opacity: var(--level-opacity, 0.55);
+    transition: width 220ms ease-out, opacity 220ms ease-out;
+}
+
+.liquidity-level.is-near .liquidity-level__fill {
+    background: var(--chart-up);
+}
+
+/* Ondes vectorielles en mouvement sous les niveaux de liquidité. */
+.market-flow-art {
+    width: 100%;
+    height: 3.2rem;
+    margin-top: 0.45rem;
+    overflow: visible;
+}
+
+.market-flow-line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 2;
+    stroke-dasharray: 9 8;
+    animation: market-wave-drift 7s linear infinite;
+}
+
+.market-flow-line--primary {
+    stroke: #93c5fd;
+}
+
+.market-flow-line--secondary {
+    stroke: #34d399;
+    stroke-dasharray: 4 10;
+    stroke-width: 1.5;
+    animation-duration: 10s;
+}
+
+/* Note de contexte sous les visualisations décoratives. */
+.market-caption {
+    display: block;
+    margin-top: 0.65rem;
+}
+
+/* Signature demandée en bas de l'accueil, lisible sans rivaliser avec le visuel. */
+.site-footer {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer strong {
+    color: var(--text-main);
+    font-weight: 650;
+}
+
+/* Navigation entre les vues de travail et largeur de lecture commune. */
+.page-main {
+    display: grid;
+    width: min(100rem, 100%);
+    gap: 1.25rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.page-title-row,
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.page-title-row h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.035em;
+}
+
+.page-title-row p,
+.section-heading .panel-intro {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+}
+
+.section-heading h2 {
+    margin-bottom: 0.4rem;
+}
+
+.text-link {
+    color: #93c5fd;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.text-link:hover {
+    color: #bfdbfe;
+}
+
+.result-count {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.journal-kpis {
+    margin: 0;
+}
+
+.journal-entry-panel,
+.page-main > .panel {
+    scroll-margin-top: 1rem;
+}
+
+/* Barre de filtres combinables, immédiatement au-dessus de l'historique. */
+.filters-bar {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.2fr) minmax(12rem, 1fr) minmax(9rem, 0.75fr) auto;
+    align-items: end;
+    gap: 0.75rem;
+    margin: 0 0 0.85rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+}
+
+.filters-bar .btn {
+    min-height: 2.55rem;
+    white-space: nowrap;
+}
+
+.filters-bar label {
+    font-size: 0.78rem;
+}
+
+/* Tableaux des pages dédiées : titres, valeurs détaillées et actions lisibles. */
+.data-table {
+    min-width: 920px;
+}
+
+#journalTable {
+    min-width: 1180px;
+}
+
+.data-table td {
+    max-width: 22rem;
+    overflow-wrap: anywhere;
+}
+
+.data-table td small {
+    color: var(--text-muted);
+}
+
+.data-table .table-actions {
+    min-width: 9rem;
+}
+
+.journal-kpis .kpi-card {
+    padding: 0.9rem 1rem;
+}
+
+/* Mouvement des ondes et volumes, coupé lorsque l'utilisateur réduit l'animation. */
+@keyframes market-wave-drift {
+    to {
+        stroke-dashoffset: -220;
+    }
+}
+
+@keyframes volume-rise {
+    from {
+        transform: scaleY(0.52);
+        opacity: 0.56;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 0.95;
+    }
+}
+
+/* Impulsions ponctuelles du flux, respiration du momentum et statut de simulation. */
+@keyframes tick-signal {
+    45% {
+        transform: translateY(-4px) scaleY(1.12);
+    }
+
+    100% {
+        transform: translateY(-2px) scaleY(1);
+    }
+}
+
+@keyframes momentum-breathe {
+    from {
+        transform: scaleY(0.35);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 0.92;
+    }
+}
+
+@keyframes market-status-pulse {
+    50% {
+        opacity: 0.38;
+        transform: scale(0.72);
+    }
+}
+
+/* Les animations CSS restent immobiles quand l'utilisateur préfère moins de mouvement. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .market-live-dot,
+    .market-flow-line,
+    .volume-bars span,
+    .momentum-bars span,
+    .tick-stream__bar {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 1100px) {
+    .row-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-header--data {
+        justify-content: center;
+    }
+
+    .site-header--data .actions-bar {
+        justify-content: center;
+    }
+
+    .home-main {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 62rem;
+        gap: 2rem;
+    }
+
+    .home-copy {
+        max-width: 48rem;
+    }
+
+    .market-dashboard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .market-side-modules {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+
+    .market-canvas-wrap {
+        height: clamp(18rem, 45vw, 26rem);
+    }
+
+    .filters-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .actions-bar {
+        width: 100%;
+    }
+
+    .actions-bar .btn {
+        flex: 1 1 8rem;
+    }
+
+    .row-2,
+    .row-3,
+    .row-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kpi-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .app-notice {
+        margin: 0.75rem 1rem 0;
+    }
+
+    .site-header,
+    .site-header--data {
+        justify-content: center;
+        padding: 0.75rem 1rem;
+    }
+
+    .site-header:not(.site-header--data) {
+        flex-wrap: wrap;
+    }
+
+    .site-header--data .brand {
+        margin-right: auto;
+    }
+
+    .site-header--data .site-nav {
+        order: 2;
+        width: 100%;
+    }
+
+    .site-header--data .actions-bar {
+        order: 3;
+        width: 100%;
+    }
+
+    .site-nav {
+        gap: 0.15rem;
+    }
+
+    .nav-link {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.82rem;
+    }
+
+    .home-main {
+        gap: 1.6rem;
+        padding: 2.1rem 1rem;
+    }
+
+    .market-stage {
+        order: 1;
+    }
+
+    .home-copy {
+        order: 2;
+    }
+
+    .home-copy h1 {
+        font-size: clamp(2.7rem, 14vw, 4rem);
+    }
+
+    .home-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .home-actions .btn {
+        width: 100%;
+    }
+
+    .market-stage {
+        padding: 0.85rem;
+    }
+
+    .market-canvas-wrap {
+        height: 17rem;
+    }
+
+    .market-side-modules {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .market-stage-heading {
+        align-items: flex-start;
+    }
+
+    .market-stage-heading strong {
+        font-size: 0.75rem;
+    }
+
+    .market-live-label {
+        font-size: 0.64rem;
+        text-align: right;
+    }
+
+    .tick-stream {
+        grid-template-columns: repeat(34, minmax(2px, 1fr));
+    }
+
+    .page-main {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .page-title-row,
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-title-row .text-link {
+        margin-top: 0.25rem;
+    }
+
+    .filters-bar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filters-bar .btn {
+        width: 100%;
+    }
+
+    .journal-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
